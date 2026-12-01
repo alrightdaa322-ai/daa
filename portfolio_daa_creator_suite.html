@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>daa. - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{
+ --bg:#080b18;--surface:#11182b;--surface2:#18223a;--text:#f5f7ff;--muted:#a7b2cc;
+ --a:#7c5cff;--b:#22d3ee;--c:#ff6bb5;--line:rgba(180,196,255,.15);
+ --grad:linear-gradient(120deg,#6d5dfc,#27b8d6);
+ --shadow:0 22px 60px rgba(0,0,0,.28)
+}
+body.light{--bg:#f4f6ff;--surface:#fff;--surface2:#edf1ff;--text:#17203a;--muted:#64708c;--line:rgba(66,82,130,.16);--shadow:0 20px 50px rgba(76,91,150,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .35s,color .35s}
+body{background:linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--bg) 82%,#5142a8));background-attachment:fixed}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+nav{width:min(1150px,calc(100% - 32px));margin:0;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.logo{font:700 27px 'Space Grotesk';background:var(--grad);background-clip:text;-webkit-background-clip:text;color:transparent;cursor:pointer}
+.logo span{color:var(--c)}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{padding:10px 12px;border-radius:12px;font-size:12px;font-weight:700;color:var(--muted);transition:.25s}
+.nav-links a.active,.nav-links a:hover{background:linear-gradient(120deg,rgba(124,92,255,.2),rgba(34,211,238,.14));color:var(--text)}
+.toggle,.hamburger{border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 13px;border-radius:12px;cursor:pointer}
+.hamburger{display:none;font-size:20px}
+.mobile-menu{display:none;width:min(1150px,calc(100% - 32px));margin:0 auto 12px;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--surface);position:sticky;top:80px;z-index:98;box-shadow:var(--shadow)}
+.mobile-menu a{padding:12px;border-radius:10px;font-weight:700;color:var(--muted)}
+.mobile-menu a:hover{background:var(--surface2);color:var(--text)}
+.mobile-menu.show{display:flex;flex-direction:column}
+.hero{width:min(900px,calc(100% - 40px));margin:95px auto 110px;display:block;text-align:center}.hero>div:first-child{display:flex;flex-direction:column;align-items:center}.hero p{margin-left:auto;margin-right:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid var(--line);border-radius:30px;background:var(--surface);color:var(--muted);font-size:12px;font-weight:700}
+.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:#42e6a4;box-shadow:0 0 14px #42e6a4}
+.hero h1{font:700 clamp(42px,6vw,70px)/1.04 'Space Grotesk';letter-spacing:-2.5px;margin:22px 0 18px}
+.hero h1 span,.sec-title span{background:var(--grad);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:1.8;max-width:540px}
+#typing{color:var(--b);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+.stat{background:var(--surface);border:1px solid var(--line);padding:16px 10px;border-radius:17px;text-align:center;cursor:pointer;transition:.25s}
+.stat:hover{transform:translateY(-5px);border-color:var(--b)}
+.stat b{font:700 26px 'Space Grotesk';display:block;background:var(--grad);background-clip:text;-webkit-background-clip:text;color:transparent}
+.stat span{font-size:11px;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary,.btn-ghost{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:13px 21px;border-radius:13px;font-weight:800;cursor:pointer;transition:.25s}
+.btn-primary{border:0;color:white;background:var(--grad);box-shadow:0 10px 28px rgba(124,92,255,.25)}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.btn-primary:hover,.btn-ghost:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.hero-img{display:none}
+.hero-img:before,.hero-img:after{display:none}
+.hero-img:after{display:none}
+.hero-img .big{display:none}
+.badge{display:none}
+.b1{top:24px;left:24px}.b2{bottom:24px;right:24px}
+section{width:min(1150px,calc(100% - 40px));margin:100px auto;scroll-margin-top:110px}
+.section-head{margin-bottom:28px}
+.sec-title{font:700 clamp(28px,4vw,40px) 'Space Grotesk';letter-spacing:-1px;margin-bottom:8px}
+.sec-sub{color:var(--muted);line-height:1.7}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface2) 65%,var(--surface)));border:1px solid var(--line);padding:24px;border-radius:22px;transition:transform .28s,border-color .28s,box-shadow .28s;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.card:hover{transform:translateY(-7px);border-color:rgba(34,211,238,.5);box-shadow:var(--shadow)}
+.card h3{font:700 18px 'Space Grotesk';margin:13px 0 8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.75}
+.icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,rgba(109,93,252,.18),rgba(39,184,214,.16));border:1px solid var(--line)}
+.filter{margin-bottom:20px;display:flex;gap:9px;flex-wrap:wrap}
+.filter button{padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;font-weight:700}
+.filter button.active,.filter button:hover{background:var(--grad);color:#fff;border-color:transparent}
+.project-img{height:155px;border-radius:16px;background:linear-gradient(135deg,rgba(124,92,255,.28),rgba(34,211,238,.22),rgba(255,107,181,.2));border:1px solid var(--line);display:grid;place-items:center;font-size:48px;margin-bottom:15px}
+.skill{margin-bottom:22px;cursor:pointer}.skill-top{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.skill-top span:last-child{color:var(--b)}
+.bar{height:11px;background:var(--surface2);border-radius:20px;overflow:hidden;margin-top:9px}
+.fill{height:100%;background:var(--grad);border-radius:20px;width:0;transition:1.3s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px rgba(34,211,238,.25)}
+.contact-box{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact-box .card{cursor:default}
+input,textarea{width:100%;padding:14px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin-bottom:12px;outline:none;font:inherit}
+input:focus,textarea:focus{border-color:var(--b);box-shadow:0 0 0 3px rgba(34,211,238,.1)}
+footer{text-align:center;padding:35px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);line-height:1.8}
+#modal{position:fixed;inset:0;background:rgba(3,6,18,.76);backdrop-filter:blur(8px);display:none;place-items:center;z-index:999;padding:20px}
+#modal.show{display:grid}
+.modal-box{background:var(--surface);color:var(--text);max-width:430px;width:100%;padding:28px;border-radius:23px;border:1px solid rgba(34,211,238,.4);box-shadow:var(--shadow);text-align:center}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,100px);background:var(--surface2);color:var(--text);border:1px solid var(--line);padding:12px 19px;border-radius:14px;font-weight:700;box-shadow:var(--shadow);transition:.3s;z-index:1000}
+#toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.nav-links{display:none}.hamburger{display:block}.hero{grid-template-columns:1fr;gap:32px;margin-top:50px}.grid3{grid-template-columns:repeat(2,1fr)}.contact-box{grid-template-columns:1fr}}
+@media(max-width:560px){nav{width:calc(100% - 22px);padding:10px 12px}.hero,section{width:calc(100% - 30px)}.hero h1{letter-spacing:-1.5px}.stats{gap:7px}.stat{padding:13px 5px}.stat b{font-size:22px}.stat span{font-size:9px}.grid3{grid-template-columns:1fr}.card{padding:21px}section{margin:75px auto}.contact-box{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ===== Minimal black & white theme ===== */
+:root{
+ --bg:#080808;--surface:#111111;--surface2:#1b1b1b;
+ --text:#f5f5f5;--muted:#a5a5a5;--a:#ffffff;--b:#ffffff;--c:#ffffff;
+ --line:rgba(255,255,255,.14);
+ --grad:linear-gradient(120deg,#ffffff,#bdbdbd);
+ --shadow:0 18px 48px rgba(0,0,0,.32);
+}
+body.light{
+ --bg:#f7f7f7;--surface:#ffffff;--surface2:#eeeeee;
+ --text:#111111;--muted:#666666;--line:rgba(0,0,0,.14);
+ --shadow:0 18px 48px rgba(0,0,0,.08);
+ --grad:linear-gradient(120deg,#111111,#555555);
+}
+body,body.light{
+ background:var(--bg);
+ padding-top:92px;
+}
+.logo,.hero h1 span,.sec-title span,.stat b{
+ background:var(--grad);background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.logo span{color:var(--text)}
+.nav-links a.active,.nav-links a:hover{
+ background:var(--surface2);color:var(--text);
+}
+.eyebrow:before{background:var(--text);box-shadow:none}
+.stat:hover{border-color:var(--text)}
+.btn-primary{
+ color:var(--bg);background:var(--text);box-shadow:none;
+}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+.btn-primary:hover,.btn-ghost:hover{filter:brightness(.9)}
+.card{
+ background:var(--surface);box-shadow:none;
+}
+.card:hover{border-color:var(--text);box-shadow:var(--shadow)}
+.icon{
+ background:var(--surface2);border:1px solid var(--line);
+}
+.filter button.active,.filter button:hover{
+ background:var(--text);color:var(--bg);border-color:var(--text);
+}
+.project-img{
+ background:var(--surface2);border:1px solid var(--line);
+ filter:grayscale(1);
+}
+.skill-top span:last-child{color:var(--text)}
+.fill{background:var(--text);box-shadow:none}
+input:focus,textarea:focus{border-color:var(--text);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.modal-box{border-color:var(--line)}
+#modalTitle{color:var(--text)!important}
+.card p[style*="color:#00BFFF"],
+.card p[style*="color: #00BFFF"]{color:var(--muted)!important}
+.toggle,.hamburger{background:var(--surface2);color:var(--text)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+
+/* Left vertical navigation */
+body,body.light{padding:0 0 0 246px}
+.sidebar{position:fixed;left:18px;top:18px;bottom:18px;width:205px;z-index:99;display:flex;flex-direction:column;gap:28px;padding:25px 15px;border:1px solid var(--line);border-radius:24px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.sidebar .logo{text-align:center;margin-bottom:10px}
+.sidebar .nav-links{display:flex;flex-direction:column;gap:8px}
+.sidebar .nav-links a{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:13px;font-size:12px;letter-spacing:.5px}
+.sidebar svg,.icon svg,.project-img svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sidebar .toggle{margin-top:auto;display:grid;place-items:center;width:100%;padding:13px}
+.project-img svg{width:55px;height:55px}
+.hero{margin-top:70px}
+@media(max-width:850px){body,body.light{padding-left:88px}.sidebar{left:10px;top:10px;bottom:10px;width:68px;padding:17px 8px;gap:22px}.sidebar .logo{font-size:20px}.sidebar .nav-links a{justify-content:center;padding:13px 8px}.sidebar .nav-links a span{display:none}.hero{margin-top:50px}}
+@media(max-width:560px){body,body.light{padding-left:76px}.sidebar{left:7px;top:7px;bottom:7px;width:60px;padding:14px 6px;gap:18px;border-radius:18px}.sidebar .logo{font-size:18px}.sidebar .nav-links{gap:5px}.sidebar .nav-links a{padding:12px 6px}.hero,section{width:calc(100% - 24px)}section{margin:75px auto}}
+
+/* Landscape layout refinement */
+@media (orientation:landscape) and (min-width:900px){
+  body,body.light{padding-left:250px}
+  .hero{width:min(1080px,calc(100% - 64px));max-width:1080px;margin:58px auto 82px;text-align:left}
+  .hero>div:first-child{align-items:flex-start;max-width:920px;margin:0 auto}
+  .hero p{margin-left:0;margin-right:0;max-width:760px}
+  .stats{width:100%;max-width:760px}
+  .btns{justify-content:flex-start}
+  section{width:min(1120px,calc(100% - 64px));margin:82px auto;scroll-margin-top:35px}
+  .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .card{height:100%}
+}
+@media (orientation:landscape) and (min-width:900px) and (max-height:600px){
+  .sidebar{top:10px;bottom:10px;padding:15px 12px;gap:12px}
+  .sidebar .logo{margin-bottom:2px}
+  .sidebar .nav-links{gap:3px}
+  .sidebar .nav-links a{padding:9px 12px}
+  .hero{margin-top:35px;margin-bottom:55px}
+  section{margin:58px auto}
+}
+
+
+/* Landscape fix: keep the sidebar fully inside short mobile/tablet viewports */
+@media (orientation: landscape) and (min-width: 700px) and (max-height: 520px){
+  body,body.light{padding:0 0 0 205px !important;}
+  .sidebar{
+    left:12px; top:12px; bottom:12px; width:176px;
+    padding:12px 10px; gap:8px; border-radius:18px;
+    overflow-y:auto; overflow-x:hidden;
+  }
+  .sidebar .logo{font-size:23px; margin:0 0 2px; flex:none;}
+  .sidebar .nav-links{gap:2px; flex:none;}
+  .sidebar .nav-links a{min-height:34px; padding:7px 10px; gap:10px; font-size:11px;}
+  .sidebar .nav-links a span{display:inline !important;}
+  .sidebar .nav-links svg{width:18px;height:18px;}
+  .sidebar .toggle{margin-top:4px; min-height:38px; padding:8px; flex:none;}
+  .hero{
+    width:calc(100% - 40px); max-width:none;
+    margin:32px 20px 54px; text-align:left;
+  }
+  .hero>div:first-child{width:100%;max-width:none;margin:0;align-items:flex-start;}
+  .hero h1{font-size:clamp(38px,5vw,56px);margin:16px 0 12px;}
+  .hero p{max-width:100%;margin-left:0;margin-right:0;}
+  .stats{width:100%;max-width:100%;}
+  section{width:calc(100% - 40px);margin:58px 20px;}
+}
+
+/* Extra-narrow landscape screens: icon rail prevents content crowding */
+@media (orientation: landscape) and (min-width: 700px) and (max-height: 420px){
+  body,body.light{padding-left:82px !important;}
+  .sidebar{width:60px;left:8px;top:8px;bottom:8px;padding:10px 5px;gap:8px;align-items:center;}
+  .sidebar .logo{font-size:17px;}
+  .sidebar .nav-links{width:100%;}
+  .sidebar .nav-links a{justify-content:center;padding:7px 5px;}
+  .sidebar .nav-links a span{display:none !important;}
+  .sidebar .nav-links svg{width:19px;height:19px;}
+  .sidebar .toggle{width:100%;}
+  .hero{width:calc(100% - 32px);margin:24px 16px 42px;}
+  section{width:calc(100% - 32px);margin:48px 16px;}
+}
+
+/* Functional polish and local assistant */
+html{scroll-padding-top:24px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.sidebar{overflow-y:auto;overscroll-behavior:contain}
+.sidebar .nav-links a{min-height:44px}
+#skillGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.project-card-hidden{display:none!important}
+.scroll-progress{position:fixed;z-index:1200;top:0;left:0;height:3px;width:0;background:var(--text);transition:width .08s linear}
+.back-top{position:fixed;right:20px;bottom:22px;z-index:120;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:14px;width:44px;height:44px;font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s;box-shadow:var(--shadow)}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+.chat-launch{position:fixed;right:20px;bottom:78px;z-index:130;border:0;border-radius:999px;padding:13px 18px;background:var(--text);color:var(--bg);font-weight:800;box-shadow:var(--shadow);cursor:pointer;display:flex;gap:9px;align-items:center}
+.chat-spark{font-size:18px}
+.chat-panel{position:fixed;right:20px;bottom:138px;width:min(370px,calc(100vw - 32px));height:min(550px,calc(100dvh - 170px));z-index:140;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:.2s}
+.chat-panel.open{opacity:1;transform:none;pointer-events:auto}
+.chat-head{padding:15px 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.chat-head strong{display:block;font:700 16px 'Space Grotesk'}
+.chat-head small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.chat-head button{border:0;background:var(--surface2);color:var(--text);border-radius:9px;width:32px;height:32px;font-size:22px;cursor:pointer}
+.chat-notice{padding:9px 14px;background:var(--surface2);color:var(--muted);font-size:10px;line-height:1.5}
+.chat-messages{padding:14px;display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto}
+.chat-bubble{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-bubble.bot{background:var(--surface2);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-bubble.user{background:var(--text);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+.chat-suggestions{padding:0 12px 10px;display:flex;gap:6px;flex-wrap:wrap}
+.chat-suggestions button{font-size:10px;padding:7px 9px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.chat-form{padding:12px;display:flex;gap:8px;border-top:1px solid var(--line)}
+.chat-form input{margin:0;min-width:0;padding:11px}
+.chat-form button{width:44px;flex:none;border:0;border-radius:12px;background:var(--text);color:var(--bg);font-weight:900;cursor:pointer}
+@media(max-width:560px){
+ .chat-launch{right:12px;bottom:72px;padding:12px 14px}
+ .chat-panel{right:8px;bottom:128px;width:calc(100vw - 16px);height:min(520px,calc(100dvh - 145px))}
+ .back-top{right:14px;bottom:18px}
+ #skillGrid{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){.chat-panel,.back-top,.chat-launch{transition:none}}
+
+
+
+/* ===== v2 responsive + landscape hardening ===== */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-width:0}
+.sidebar{height:auto;max-height:calc(100dvh - 24px);min-height:0}
+.hero,section,.grid3,.contact-box,.stats{min-width:0}
+.hero h1{overflow-wrap:anywhere}
+.hero p{overflow-wrap:anywhere}
+.chat-panel{box-sizing:border-box;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));top:auto;height:min(560px,calc(100dvh - 32px));max-height:calc(100svh - 32px);width:min(410px,calc(100vw - 32px));}
+.chat-launch.is-hidden{opacity:0;pointer-events:none;transform:translateY(12px)}
+.chat-launch{transition:opacity .2s,transform .2s}
+.chat-head{flex:none;min-height:62px}
+.chat-notice{flex:none}
+.chat-messages{min-height:80px;overscroll-behavior:contain}
+.chat-suggestions{flex:none}
+.chat-form{flex:none;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.chat-form input{min-width:0;width:100%;font-size:16px}
+.chat-form button{min-width:46px;min-height:44px}
+@media (orientation:landscape){
+ body,body.light{padding:0 0 0 clamp(78px,15vw,210px)!important}
+ .sidebar{left:10px;top:10px;bottom:10px;width:clamp(58px,13vw,184px);max-height:calc(100dvh - 20px);padding:clamp(8px,2vh,16px) clamp(5px,1vw,12px);gap:clamp(6px,1.5vh,14px);overflow-y:auto}
+ .sidebar .logo{font-size:clamp(16px,2.3vw,23px);margin:0 0 2px}
+ .sidebar .nav-links{gap:clamp(2px,0.7vh,7px)}
+ .sidebar .nav-links a{min-height:clamp(34px,8vh,44px);padding:clamp(5px,1vh,10px);gap:8px;font-size:clamp(9px,1vw,11px)}
+ .sidebar .nav-links svg{width:clamp(17px,2vw,20px);height:clamp(17px,2vw,20px)}
+ .sidebar .toggle{margin-top:auto;min-height:36px;padding:7px}
+ .hero{width:calc(100% - 40px);max-width:1100px;margin:clamp(28px,7vh,58px) auto 55px;text-align:left}
+ .hero>div:first-child{width:100%;max-width:100%;margin:0;align-items:flex-start}
+ .hero h1{font-size:clamp(34px,5vw,60px);letter-spacing:-1.5px}
+ .hero p{max-width:min(760px,100%);margin-left:0;margin-right:0}
+ .stats{width:min(760px,100%)}
+ section{width:calc(100% - 40px);max-width:1100px;margin:clamp(42px,8vh,75px) auto}
+ .chat-panel{right:12px;bottom:12px;width:min(390px,calc(100vw - clamp(90px,15vw,220px) - 28px));height:min(470px,calc(100dvh - 24px));max-height:calc(100svh - 24px)}
+ .chat-launch{right:14px;bottom:14px}
+}
+@media (orientation:landscape) and (max-height:500px){
+ .sidebar .nav-links a{min-height:30px;padding:5px 7px}
+ .sidebar .nav-links a span{display:none}
+ .sidebar{width:58px;align-items:center}
+ .sidebar .nav-links{width:100%}
+ .sidebar .nav-links a{justify-content:center}
+ body,body.light{padding-left:78px!important}
+ .hero{margin-top:22px;margin-bottom:34px}
+ section{margin:38px auto}
+ .chat-panel{width:min(370px,calc(100vw - 100px));height:calc(100dvh - 20px);bottom:10px;right:10px}
+ .chat-notice{font-size:9px;padding:6px 10px}
+ .chat-messages{padding:9px;gap:7px}
+ .chat-bubble{font-size:12px;padding:8px 10px}
+ .chat-suggestions{padding-bottom:6px}
+ .chat-form{padding:8px}
+}
+@media (orientation:portrait) and (max-width:850px){
+ body,body.light{padding-left:76px!important}
+ .sidebar{width:60px;left:7px;top:7px;bottom:7px;max-height:calc(100dvh - 14px)}
+ .sidebar .nav-links a span{display:none}
+ .hero{margin-top:38px}
+}
+@media (max-width:420px){
+ .chat-panel{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(520px,calc(100dvh - 16px));max-height:calc(100svh - 16px)}
+ .chat-launch{right:12px;bottom:14px}
+}
+@media (max-height:430px) and (orientation:landscape){
+ .chat-panel{height:calc(100dvh - 16px);max-height:calc(100svh - 16px);bottom:8px}
+}
+/* Command palette */
+.command-overlay{position:fixed;inset:0;z-index:500;display:none;place-items:start center;padding:12vh 16px 20px;background:rgba(0,0,0,.62);backdrop-filter:blur(8px)}
+.command-overlay.show{display:grid}
+.command-box{width:min(520px,100%);padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.command-box input{margin:0 0 10px;font-size:16px}
+.command-list{display:grid;gap:5px}
+.command-list button{padding:12px;text-align:left;border:0;border-radius:11px;background:transparent;color:var(--text);cursor:pointer}
+.command-list button:hover,.command-list button:focus-visible{background:var(--surface2)}
+.command-hint{padding:7px 10px;color:var(--muted);font-size:11px}
+
+
+/* DAA Creator Suite */
+#tools{width:min(1100px,calc(100% - 40px));}
+.tool-tabs,.tool-subtabs{display:flex;flex-wrap:wrap;border:1px solid var(--line);margin:22px 0;}
+.tool-tabs button,.tool-subtabs button{flex:1;min-width:110px;border:0;border-right:1px solid var(--line);padding:15px 10px;background:transparent;color:var(--muted);letter-spacing:1.5px;font:12px 'Space Grotesk';cursor:pointer}
+.tool-tabs button.active,.tool-subtabs button.active{background:var(--surface2);color:var(--text);box-shadow:inset 0 -2px var(--text)}
+.tool-panel{display:none;padding:clamp(16px,3vw,30px);border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 72%,transparent);}
+.tool-panel.active{display:block}.tool-panel h3{font-size:24px;margin:10px 0}.tool-panel p{color:var(--muted);line-height:1.7}
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.tool-field{display:flex;flex-direction:column;gap:8px;min-width:0}.tool-field label,.tool-label{font:11px 'Space Grotesk';letter-spacing:2px;color:var(--muted)}
+.tool-panel input,.tool-panel select,.tool-panel textarea{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:0;padding:14px;font:14px 'DM Sans'}
+.tool-action{background:var(--text);color:var(--bg);border:0;padding:15px 20px;cursor:pointer;letter-spacing:2px;font:12px 'Space Grotesk';width:100%;margin-top:12px}
+.tool-action:disabled{opacity:.4;cursor:not-allowed}.tool-output{margin-top:18px;padding:15px;border:1px dashed var(--line);min-height:60px;color:var(--muted);overflow-wrap:anywhere}
+.tool-output canvas,.tool-output img{max-width:100%;height:auto;display:block;margin:12px auto}.dropzone{border:1px dashed var(--line);padding:35px 15px;text-align:center;cursor:pointer;color:var(--muted);margin:16px 0}.dropzone input{display:none}.preset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);margin:20px 0}.preset-grid button{min-height:56px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--muted);font:10px 'Space Grotesk';letter-spacing:1px;cursor:pointer}.preset-grid button.active{background:var(--surface2);color:var(--text)}
+.tool-note{font-size:12px!important;margin-top:10px}.tool-preview{max-width:100%;max-height:360px;object-fit:contain}.tool-row{display:flex;gap:10px;flex-wrap:wrap}.tool-row>*{flex:1}
+@media(max-width:620px){.tool-grid{grid-template-columns:1fr}.preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-tabs button{min-width:50%;}.tool-subtabs button{min-width:33%}}
+@media(orientation:landscape) and (max-height:500px){#tools{margin-top:45px}.tool-panel{padding:14px}.dropzone{padding:18px}}
+
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo" onclick="goHome()">daa<span>.</span></div>
+<div class="nav-links">
+<a href="#home" class="active"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H14v-7h-4v7H3z"/></svg><span>HOME</span></a>
+<a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>ABOUT</span></a>
+<a href="#service"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18"/></svg><span>SERVICE</span></a>
+<a href="#project"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 9 3 3-3 3m5 0h3"/></svg><span>PROJECT</span></a>
+<a href="#skill"><svg viewBox="0 0 24 24"><path d="m13 2-3 9h7L9 22l2-9H5z"/></svg><span>SKILL</span></a>
+<a href="#tools"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg><span>TOOLS</span></a>
+<a href="#contact"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4zM8 9h8M8 13h5"/></svg><span>CONTACT</span></a>
+</div>
+<button class="toggle" onclick="toggleMode()" aria-label="Ganti tema"><svg viewBox="0 0 24 24"><path d="M20 15A8.5 8.5 0 0 1 9 4 8.5 8.5 0 1 0 20 15Z"/></svg></button>
+</aside>
+<div class="hero" id="home">
+  <div>
+    <div class="eyebrow">WELCOME TO MY DIGITAL SPACE</div>
+    <h1>Hello Everyone<br>I'm <span>daa</span></h1>
+    <p>I am a <span id="typing">Web Developer</span><br>I am a web developer focused on building modern, responsive, and efficient websites. With a growing expertise in HTML, CSS, and JavaScript.</p>
+    <div class="stats">
+      <div class="stat" onclick="showDetail('40+ Project','Saya telah menyelesaikan lebih dari 40 proyek, mulai dari website portfolio hingga toko online.')"><b>40+</b><span>Project Completed</span></div>
+      <div class="stat" onclick="showDetail('1+ Tahun','Saya memiliki pengalaman lebih dari satu tahun dalam HTML, CSS, JavaScript, dan konfigurasi Minecraft.')"><b>1+</b><span>Years Experience</span></div>
+      <div class="stat" onclick="showDetail('Happy Clients','Belum ada klien saat ini. Anda dapat menjadi klien pertama saya.')"><b>0+</b><span>Happy Clients</span></div>
+    </div>
+    <div class="btns">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire me →</button>
+      <button class="btn-ghost" onclick="downloadCV()">Download CV</button>
+    </div>
+    <p style="margin-top:18px;font-size:13px">Samarinda, Indonesia &nbsp; • &nbsp; Available for freelance</p>
+  </div>
+  </div>
+
+<section id="about">
+  <h2 class="sec-title">About <span>Me</span></h2>
+  <p class="sec-sub">Kenali saya lebih dekat melalui informasi berikut.</p>
+  <div class="grid3">
+    <div class="card" onclick="showDetail('Siapa daa?','Halo, saya daa. Saya senang membuat website yang cepat, rapi, dan nyaman digunakan dengan desain yang bersih dan modern.')"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Siapa daa?</h3><p>Halo, saya daa. Saya senang membuat website yang cepat, rapi, dan nyaman digunakan.</p><p style="color:#00BFFF;font-weight:700;margin-top:8px">Lihat selengkapnya →</p></div>
+    <div class="card" onclick="showDetail('Tujuan Saya','Membangun portfolio profesional, menawarkan layanan pembuatan website, dan mengerjakan berbagai proyek nyata.')"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Tujuan Saya</h3><p>Membangun portfolio profesional dan menyediakan layanan pembuatan website.</p><p style="color:#00BFFF;font-weight:700;margin-top:8px">Lihat selengkapnya →</p></div>
+    <div class="card" onclick="showDetail('Mengapa Memilih Saya?','Komunikasi responsif, proses revisi mudah, hasil sesuai kebutuhan, dan harga yang kompetitif.')"><div class="icon"><svg viewBox="0 0 24 24"><path d="m13 2-3 9h7L9 22l2-9H5z"/></svg></div><h3>Mengapa Memilih Saya?</h3><p>Komunikasi responsif, revisi mudah, dan hasil sesuai kebutuhan.</p><p style="color:#00BFFF;font-weight:700;margin-top:8px">Lihat selengkapnya →</p></div>
+  </div>
+</section>
+
+<section id="service">
+  <h2 class="sec-title">My <span>Service</span></h2>
+  <p class="sec-sub">Pilih layanan yang Anda butuhkan untuk melakukan pemesanan melalui WhatsApp.</p>
+  <div class="grid3">
+    <div class="card" onclick="orderWA('Web Portfolio 50k')"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div><h3>Web Portfolio</h3><p>Website pribadi untuk membangun identitas digital dan menampilkan profil secara profesional.</p><p style="margin-top:10px;color:#00BFFF;font-weight:700">Mulai Rp50.000 - Pesan layanan →</p></div>
+    <div class="card" onclick="orderWA('Web Toko 100k')"><div class="icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM9 9V6a3 3 0 0 1 6 0v3"/></svg></div><h3>Web Toko / Jualan</h3><p>Website toko online dengan katalog produk, integrasi WhatsApp, dan proses pemesanan yang praktis.</p><p style="margin-top:10px;color:#00BFFF;font-weight:700">Mulai Rp100.000 - Pesan layanan →</p></div>
+    <div class="card" onclick="orderWA('Landing Page 35k')"><div class="icon"><svg viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4 8l-1 2a2 2 0 0 1-3 1l-3-3h-4l-3 3a2 2 0 0 1-3-1l-1-2a5 5 0 0 1 4-8Z"/></svg></div><h3>Landing Page</h3><p>Halaman khusus untuk acara, server Minecraft, komunitas, atau promosi produk.</p><p style="margin-top:10px;color:#00BFFF;font-weight:700">Mulai Rp35.000 - Pesan layanan →</p></div>
+  </div>
+</section>
+
+<section id="project">
+  <h2 class="sec-title">My <span>Project</span></h2>
+  <p class="sec-sub">Gunakan filter untuk melihat kategori proyek dan pilih proyek untuk membaca detailnya.</p>
+  <input id="projectSearch" type="search" placeholder="Cari proyek..." aria-label="Cari proyek" style="max-width:360px;margin-bottom:14px">
+  <div class="filter">
+    <button class="active" onclick="filterP('all',this)">All</button>
+    <button onclick="filterP('web',this)">Web</button>
+    <button onclick="filterP('game',this)">Game</button>
+    <button onclick="filterP('design',this)">Design</button>
+  </div>
+  <div class="grid3" id="projectGrid">
+    <div class="card" data-cat="web" onclick="showDetail('Portfolio daa.','Website portfolio responsif yang dibuat menggunakan HTML, CSS, dan JavaScript.')"><div class="project-img"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><h3>Portfolio daa.</h3><p>Web portfolio biru muda responsive.</p></div>
+    <div class="card" data-cat="game" onclick="showDetail('Minecraft Server Page','Landing page server Minecraft yang dilengkapi tombol untuk menyalin alamat server.')"><div class="project-img"><svg viewBox="0 0 24 24"><path d="m4 5 15 14M7 3l14 14M3 7l4-4 14 14-4 4z"/></svg></div><h3>Minecraft Server Page</h3><p>Landing page server + IP copy button.</p></div>
+    <div class="card" data-cat="design" onclick="showDetail('Poster & Banner','Design banner Discord / YouTube. Request warna & tema bebas.')"><div class="project-img"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4c-1-1 0-3 2-3h1a4 4 0 0 0 4-4c0-4-4-7-9-7Z"/></svg></div><h3>Poster & Banner</h3><p>Design banner Discord / YouTube.</p></div>
+    <div class="card" data-cat="web" onclick="showDetail('Toko Online','Katalog produk dengan proses pemesanan melalui WhatsApp.')"><div class="project-img"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 12h11l3-9H6M9 20h.01M17 20h.01"/></svg></div><h3>Toko Online</h3><p>Katalog + checkout via WA.</p></div>
+    <div class="card" data-cat="design" onclick="showDetail('Logo daa.','Logo minimalis dengan desain bersih yang dapat disesuaikan dengan kebutuhan.')"><div class="project-img"><svg viewBox="0 0 24 24"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></svg></div><h3>Logo daa.</h3><p>Logo biru muda minimalis.</p></div>
+  </div>
+</section>
+
+<section id="skill">
+  <h2 class="sec-title">My <span>Skill</span></h2>
+  <p class="sec-sub">Pilih keterampilan untuk melihat ringkasan tingkat kemampuan.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px" id="skillGrid">
+    <div>
+      <div class="skill" onclick="showToast('HTML 90% - Tingkat kemampuan sangat baik.')"><div class="skill-top"><span>HTML</span><span>90%</span></div><div class="bar"><div class="fill" data-w="90%"></div></div></div>
+      <div class="skill" onclick="showToast('CSS 85% - Jago styling!')"><div class="skill-top"><span>CSS</span><span>85%</span></div><div class="bar"><div class="fill" data-w="85%"></div></div></div>
+      <div class="skill" onclick="showToast('JavaScript 70% - Lagi belajar terus!')"><div class="skill-top"><span>JavaScript</span><span>70%</span></div><div class="bar"><div class="fill" data-w="70%"></div></div></div>
+    </div>
+    <div>
+      <div class="skill" onclick="showToast('Design UI 80%')"><div class="skill-top"><span>Design UI</span><span>80%</span></div><div class="bar"><div class="fill" data-w="80%"></div></div></div>
+      <div class="skill" onclick="showToast('Minecraft Config 95% - Salah satu keahlian utama.')"><div class="skill-top"><span>Minecraft Config</span><span>95%</span></div><div class="bar"><div class="fill" data-w="95%"></div></div></div>
+      <div class="skill" onclick="showToast('Canva / Editing 75%')"><div class="skill-top"><span>Canva / Editing</span><span>75%</span></div><div class="bar"><div class="fill" data-w="75%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="tools">
+ <h2 class="sec-title">Creator <span>Suite</span></h2>
+ <p class="sec-sub">Empat alat praktis dalam satu halaman. Fitur pemrosesan gambar berjalan lokal di browser.</p>
+ <div class="tool-tabs" role="tablist">
+  <button class="active" data-tool="downloader">01 / DOWNLOADER</button><button data-tool="generator">02 / GENERATOR</button><button data-tool="image-tools">03 / IMAGE TOOLS</button><button data-tool="deployer">04 / DEPLOYER</button>
+ </div>
+ <div class="tool-panel active" id="tool-downloader">
+  <div class="tool-label">// TOOL 01 — DOWNLOADER</div><h3>Download Anything.</h3>
+  <p>Tempel URL untuk memeriksa platform dan membuka sumber resminya. Pengunduhan media dari platform pihak ketiga bergantung pada izin pemilik dan fitur resmi platform.</p>
+  <div class="tool-subtabs"><button class="active" data-platform="YouTube">YOUTUBE</button><button data-platform="Instagram">INSTAGRAM</button><button data-platform="TikTok">TIKTOK</button><button data-platform="X">TWITTER/X</button><button data-platform="Other">OTHERS</button></div>
+  <div class="tool-row"><input id="mediaUrl" type="url" placeholder="https://..." aria-label="URL media"><button class="tool-action" id="checkMedia" style="max-width:150px;margin:0">CHECK ↗</button></div>
+  <div class="tool-output" id="mediaResult">Hasil pemeriksaan URL akan muncul di sini.</div>
+  <p class="tool-note">Tidak melewati login, paywall, DRM, atau pembatasan platform. Gunakan tombol unduh resmi jika tersedia.</p>
+ </div>
+ <div class="tool-panel" id="tool-generator">
+  <div class="tool-label">// 02 — GENERATOR</div><h3>Generator Tools</h3><p>Buat visual sederhana langsung dari browser.</p>
+  <div class="preset-grid" id="generatorPresets">
+   <button class="active" data-preset="BRAT IMAGE">BRAT IMAGE</button><button data-preset="STICKER MEME">STICKER MEME</button><button data-preset="IPHONE CHAT">IPHONE CHAT</button><button data-preset="CARBON CODE">CARBON CODE</button><button data-preset="USTADZ MEME">USTADZ MEME</button><button data-preset="BRAT ANIME">BRAT ANIME</button><button data-preset="BANG JAGO">BANG JAGO</button><button data-preset="BRAT V2">BRAT V2</button><button data-preset="IQC V2">IQC V2</button><button data-preset="BA LOGO">BA LOGO</button><button data-preset="FAKE IG STORY">IG STORY MOCKUP</button><button data-preset="REMINDER">REMINDER</button>
+  </div>
+  <div class="tool-grid"><div class="tool-field"><label>TEXT / CONTENT</label><input id="genText" maxlength="100" placeholder="Tulis teks kamu..."></div><div class="tool-field"><label>SECOND LINE</label><input id="genSub" maxlength="100" placeholder="Teks tambahan (opsional)"></div><div class="tool-field"><label>BACKGROUND</label><input id="genBg" type="color" value="#a6f000"></div><div class="tool-field"><label>TEXT COLOR</label><input id="genFg" type="color" value="#111111"></div></div>
+  <button class="tool-action" id="generateVisual">GENERATE IMAGE</button><div class="tool-output" id="genOutput">Preview akan tampil di sini.</div>
+ </div>
+ <div class="tool-panel" id="tool-image-tools">
+  <div class="tool-label">// 03 — IMAGE TOOLS</div><h3>Image Processor</h3><p>Pilih gambar lalu proses secara lokal. Hasil tidak diunggah ke server.</p>
+  <div class="tool-subtabs"><button class="active" data-image-mode="upscale">HD UPSCALE</button><button data-image-mode="background">REMOVE BG*</button><button data-image-mode="compress">COMPRESS</button></div>
+  <label class="dropzone" for="imageInput">↑<br><br>KLIK UNTUK PILIH GAMBAR<br><small>JPG, PNG, WEBP · MAKS 10MB</small><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp"></label>
+  <div class="tool-grid"><div class="tool-field"><label>SCALE FACTOR</label><select id="imageScale"><option value="2">2× UPSCALE</option><option value="4">4× UPSCALE</option></select></div><div class="tool-field"><label>OUTPUT QUALITY</label><select id="imageQuality"><option value="0.92">High</option><option value="0.78">Balanced</option><option value="0.6">Small file</option></select></div></div>
+  <button class="tool-action" id="processImage" disabled>PROSES GAMBAR</button><div class="tool-output" id="imageOutput">Belum ada gambar dipilih.</div>
+  <p class="tool-note">*Remove BG sederhana berbasis warna latar yang seragam; hasil dapat berbeda tergantung gambar. Tidak menghapus watermark/kredit kepemilikan.</p>
+ </div>
+ <div class="tool-panel" id="tool-deployer">
+  <div class="tool-label">// 04 — TOOL</div><h3>Deployer <span style="color:var(--muted);font-weight:400">Instant Deploy</span></h3><p>Siapkan file HTML untuk dipublikasikan. Halaman ini dapat mengekspor file, tetapi tidak dapat membuat hosting online tanpa akun/token penyedia hosting.</p>
+  <div class="tool-grid"><div class="tool-field"><label>01 — MODE</label><select id="deployMode"><option value="html">HTML FILE</option><option value="guide">STATIC HOSTING GUIDE</option></select></div><div class="tool-field"><label>02 — NAMA WEBSITE</label><input id="siteName" maxlength="40" placeholder="nama-website-kamu"></div></div>
+  <label class="dropzone" for="htmlInput">↑<br><br>DROP FILE DI SINI / KLIK UNTUK PILIH<br><small>FILE .HTML MAKS 5MB</small><input id="htmlInput" type="file" accept=".html,text/html"></label>
+  <div class="tool-output" id="deployOutput">Belum ada file HTML dipilih.</div><button class="tool-action" id="prepareDeploy" disabled>PREPARE WEBSITE</button>
+ </div>
+</section>
+
+<section id="contact">
+  <h2 class="sec-title">Contact <span>Me</span></h2>
+  <p class="sec-sub">Tertarik menggunakan layanan saya? Silakan hubungi saya.</p>
+  <div class="contact-box">
+    <div class="card" onclick="orderWA('Halo daa')">
+      <h3>Hubungi daa</h3><br>
+      <p>Samarinda, Kalimantan Timur</p><br>
+      <p>Email: daa@email.com</p><br>
+      <p>WhatsApp: 08xx-xxxx-xxxx</p><br>
+      <p>TikTok: @daa</p><br>
+      <button class="btn-primary" style="margin-top:10px">Chat WhatsApp →</button>
+    </div>
+    <div class="card" style="cursor:default">
+      <h3>Kirim Pesan</h3><br>
+      <input id="cName" placeholder="Nama Anda">
+      <input id="cMsg" placeholder="Mau bikin web apa?">
+      <textarea id="cDesc" rows="3" placeholder="Jelaskan kebutuhan proyek Anda..."></textarea>
+      <button class="btn-primary" style="width:100%" onclick="sendMsg()">Kirim ke WhatsApp →</button>
+    </div>
+  </div>
+</section>
+
+<footer onclick="showToast('Terima kasih telah mengunjungi portfolio saya.')">© 2026 daa. — Dibuat dengan sederhana. All rights reserved.<br>Klik bagian ini untuk melihat pesan penutup.</footer>
+
+
+<!-- Assistant, progress and quick navigation -->
+<div class="scroll-progress" id="scrollProgress"></div>
+<button class="back-top" id="backTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
+<button class="chat-launch" id="chatLaunch" aria-label="Buka AI Assistant">
+  <span class="chat-spark">✦</span><span class="chat-launch-label">AI Assistant</span>
+</button>
+<aside class="chat-panel" id="chatPanel" aria-label="AI Assistant" aria-hidden="true">
+  <div class="chat-head">
+    <div><strong>daa. Assistant</strong><small>Asisten portfolio • mode lokal</small></div>
+    <button id="chatClose" aria-label="Tutup chat">×</button>
+  </div>
+  <div class="chat-notice">Saya bot bantuan sederhana yang berjalan langsung di halaman ini, bukan AI online. Jangan kirim data pribadi.</div>
+  <div class="chat-messages" id="chatMessages" aria-live="polite">
+    <div class="chat-bubble bot">Halo! Ada yang ingin diketahui tentang layanan, proyek, skill, atau cara menghubungi saya?</div>
+  </div>
+  <div class="chat-suggestions">
+    <button data-question="Layanan apa saja?">Layanan</button>
+    <button data-question="Berapa harga layanan?">Harga</button>
+    <button data-question="Bagaimana cara order?">Cara order</button>
+    <button data-question="Ceritakan skill kamu">Skill</button>
+  </div>
+  <form id="chatForm" class="chat-form">
+    <input id="chatInput" autocomplete="off" maxlength="300" placeholder="Tulis pertanyaan..." aria-label="Pesan untuk assistant">
+    <button type="submit" aria-label="Kirim pesan">➤</button>
+  </form>
+</aside>
+
+<div id="modal" onclick="closeModal()"><div class="modal-box" onclick="event.stopPropagation()"><h2 id="modalTitle" style="color:#00BFFF"></h2><p id="modalText" style="color:var(--muted);margin:15px 0;line-height:1.6"></p><button class="btn-primary" style="width:100%" onclick="closeModal()">Oke, Tutup ✖</button></div></div>
+<div id="toast"></div>
+<div class="command-overlay" id="commandOverlay" role="dialog" aria-modal="true" aria-label="Navigasi cepat" onclick="if(event.target===this)closeCommands()">
+  <div class="command-box">
+    <input id="commandSearch" type="search" placeholder="Cari bagian atau aksi..." aria-label="Cari perintah">
+    <div class="command-list" id="commandList">
+      <button data-target="home">⌂ &nbsp; Home</button><button data-target="about">♙ &nbsp; About</button><button data-target="service">▣ &nbsp; Service</button><button data-target="project">⌘ &nbsp; Project</button><button data-target="skill">ϟ &nbsp; Skill</button><button data-target="contact">✉ &nbsp; Contact</button><button data-action="chat">✦ &nbsp; Buka AI Assistant</button><button data-action="theme">◐ &nbsp; Ganti tema</button>
+    </div><div class="command-hint">Tekan Ctrl + K untuk membuka • Esc untuk menutup</div>
+  </div>
+</div>
+
+
+<script>
+const words=["Web Developer","UI Designer","Minecraft Creator","Freelancer"];let wi=0,ci=0,del=false;
+function type(){let w=words[wi];let el=document.getElementById('typing');el.textContent=w.slice(0,ci);if(!del){ci++;if(ci>w.length){del=true;setTimeout(type,1200);return}}else{ci--;if(ci==0){del=false;wi=(wi+1)%words.length}}setTimeout(type,del?40:90)}type();
+function toggleMode(){document.body.classList.toggle('light');showToast(document.body.classList.contains('light')?'Mode Terang ☀️':'Mode Gelap 🌙')}
+function toggleMenu(){document.querySelector('.sidebar')?.classList.toggle('compact-open')}
+function goHome(){document.getElementById('home').scrollIntoView({behavior:'smooth'});showToast('Balik ke Home 🏠')}
+function filterP(cat,btn){document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#projectGrid .card').forEach(c=>{c.style.display=(cat=='all'||c.dataset.cat==cat)?'block':'none'});showToast('Filter: '+cat)}
+function showDetail(t,m){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=m;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function showToast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2000)}
+function orderWA(pesan){window.open('https://wa.me/6280000000000?text=Halo%20daa,%20mau%20order%20'+encodeURIComponent(pesan));showToast('Membuka WhatsApp...')}
+function downloadCV(){let txt="CV - daa\nWeb Developer\nSamarinda, Indonesia\nSkill: HTML 90%, CSS 85%, JS 70%\nContact: daa@email.com";let b=new Blob([txt],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='CV-daa.txt';a.click();showToast('CV ke-download!')}
+function sendMsg(){let n=document.getElementById('cName').value||'Pengunjung';let m=document.getElementById('cMsg').value||'mau order web';let d=document.getElementById('cDesc').value||'';window.open('https://wa.me/6280000000000?text=Halo%20daa,%20saya%20'+encodeURIComponent(n)+'%20'+encodeURIComponent(m+' '+d));showToast('Membuka WhatsApp...')}
+window.addEventListener('scroll',()=>{document.querySelectorAll('.fill').forEach(f=>{let r=f.getBoundingClientRect();if(r.top<window.innerHeight)f.style.width=f.dataset.w})});
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('section,.hero .hero-img,.hero>div:first-child,.card').forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal()}});
+document.querySelectorAll('.nav-links a').forEach(a=>{a.addEventListener('click',()=>{document.querySelectorAll('.nav-links a').forEach(x=>x.classList.remove('active'));a.classList.add('active')})});
+setTimeout(()=>{document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w)},500);
+const navSections=[...document.querySelectorAll('section[id],#home')];
+const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});
+navSections.forEach(s=>navObserver.observe(s));
+
+// ===== Reliability fixes and extra interactions =====
+const WA_NUMBER = '6280000000000'; // Ganti dengan nomor WhatsApp aktif, format 62xxxxxxxxxx.
+const WA_CONFIGURED = WA_NUMBER !== '6280000000000';
+function openWhatsApp(message){
+  if(!WA_CONFIGURED){showToast('Atur nomor WhatsApp aktif di variabel WA_NUMBER terlebih dahulu.');return;}
+  window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message),'_blank','noopener');
+}
+function orderWA(service){openWhatsApp('Halo daa, saya tertarik dengan layanan '+service+'. Bisa minta informasi lebih lanjut?');}
+function sendMsg(){
+  const n=document.getElementById('cName').value.trim();
+  const m=document.getElementById('cMsg').value.trim();
+  const d=document.getElementById('cDesc').value.trim();
+  if(!n||!m){showToast('Isi nama dan kebutuhan proyek terlebih dahulu.');return;}
+  openWhatsApp('Halo daa, saya '+n+'. Kebutuhan: '+m+'. Detail: '+(d||'-'));
+}
+function downloadCV(){
+  const cv=`CURRICULUM VITAE — daa.\\nWeb Developer & UI Designer\\n\\nTentang Saya\\nSaya tertarik membangun website modern, responsif, dan mudah digunakan.\\n\\nKeahlian\\nHTML, CSS, JavaScript, UI Design, Minecraft Configuration, Canva / Editing.\\n\\nCatatan: Lengkapi data kontak dan pengalaman sebelum menggunakan CV ini.`;
+  const blob=new Blob([cv],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='CV-daa.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  showToast('CV berhasil disiapkan.');
+}
+// Keep theme choice after reload.
+try{if(localStorage.getItem('daa-theme')==='light')document.body.classList.add('light')}catch(e){}
+const oldToggleMode=toggleMode;
+toggleMode=function(){document.body.classList.toggle('light');try{localStorage.setItem('daa-theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}showToast(document.body.classList.contains('light')?'Mode terang aktif':'Mode gelap aktif')};
+// Search projects while preserving category filters.
+let activeProjectCategory='all';
+const projectSearch=document.getElementById('projectSearch');
+const originalFilterP=filterP;
+filterP=function(cat,btn){activeProjectCategory=cat;originalFilterP(cat,btn);applyProjectSearch()};
+function applyProjectSearch(){
+ const q=(projectSearch?.value||'').toLowerCase().trim();
+ document.querySelectorAll('#projectGrid .card').forEach(card=>{
+  const category=activeProjectCategory==='all'||card.dataset.cat===activeProjectCategory;
+  const matches=!q||card.textContent.toLowerCase().includes(q);
+  card.classList.toggle('project-card-hidden',!(category&&matches));
+ });
+}
+projectSearch?.addEventListener('input',applyProjectSearch);
+// Chat assistant: rule-based answers, clearly disclosed as local/offline.
+const chatPanel=document.getElementById('chatPanel'),chatMessages=document.getElementById('chatMessages');
+function setChat(open){chatPanel.classList.toggle('open',open);document.getElementById('chatLaunch').classList.toggle('is-hidden',open);chatPanel.setAttribute('aria-hidden',String(!open));if(open)setTimeout(()=>document.getElementById('chatInput').focus(),100)}
+document.getElementById('chatLaunch').addEventListener('click',()=>setChat(!chatPanel.classList.contains('open')));
+document.getElementById('chatClose').addEventListener('click',()=>setChat(false));
+function addChat(text,type){const el=document.createElement('div');el.className='chat-bubble '+type;el.textContent=text;chatMessages.appendChild(el);chatMessages.scrollTop=chatMessages.scrollHeight}
+function assistantReply(raw){
+ const q=raw.toLowerCase();
+ if(/harga|price|biaya|berapa|tarif/.test(q))return 'Harga awal yang tercantum: Web Portfolio mulai Rp50.000, Web Toko mulai Rp100.000, dan Landing Page mulai Rp35.000. Harga akhir bisa disesuaikan dengan kebutuhan proyek.';
+ if(/layanan|service|jasa|bisa bikin|buat apa/.test(q))return 'Layanan yang tersedia: pembuatan Web Portfolio, Web Toko/Jualan, dan Landing Page untuk acara, server Minecraft, komunitas, atau promosi.';
+ if(/order|pesan|booking|cara.*beli|hubungi|kontak|whatsapp/.test(q))return 'Untuk memesan, buka bagian Service lalu pilih layanan. Tombol akan menyiapkan pesan WhatsApp. Pastikan pemilik portfolio sudah mengatur nomor WA_NUMBER yang benar.';
+ if(/skill|kemampuan|keahlian/.test(q))return 'Skill yang ditampilkan: HTML, CSS, JavaScript, UI Design, Minecraft Config, serta Canva / Editing. Persentase pada halaman merupakan informasi portfolio.';
+ if(/project|proyek|hasil karya/.test(q))return 'Lihat bagian My Project. Kamu bisa memilih kategori Web, Game, atau Design dan memakai kolom pencarian untuk menemukan proyek.';
+ if(/tentang|siapa|about/.test(q))return 'Saya daa. Portfolio ini menampilkan profil, layanan pembuatan website, proyek, skill, dan kontak.';
+ if(/halo|hai|hello|hi\b/.test(q))return 'Halo! Saya bisa membantu menjelaskan layanan, harga, skill, proyek, dan cara order. Coba ketik salah satunya.';
+ if(/terima kasih|makasih/.test(q))return 'Sama-sama! Semoga informasi di portfolio ini membantu.';
+ return 'Maaf, saya belum memahami pertanyaan itu. Coba tanyakan tentang layanan, harga, cara order, skill, proyek, atau kontak. Saya adalah bot lokal dengan jawaban yang sudah disiapkan.';
+}
+function submitChat(text){
+ const value=(text||'').trim();if(!value)return;
+ addChat(value,'user');addChat(assistantReply(value),'bot');
+}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput');submitChat(input.value);input.value='';});
+document.querySelectorAll('.chat-suggestions button').forEach(b=>b.addEventListener('click',()=>submitChat(b.dataset.question)));
+// Scroll progress and back-to-top.
+const progress=document.getElementById('scrollProgress'),backTop=document.getElementById('backTop');
+function updateScrollUI(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ progress.style.width=(max>0?(scrollY/max)*100:0)+'%';
+ backTop.classList.toggle('show',scrollY>450);
+}
+addEventListener('scroll',updateScrollUI,{passive:true});addEventListener('resize',updateScrollUI);updateScrollUI();
+backTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+// Avoid hiding content when IntersectionObserver is unavailable.
+if(!('IntersectionObserver' in window))document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+// Close assistant with Escape.
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setChat(false)});
+
+
+// Quick command palette (Ctrl/Cmd + K).
+const commandOverlay=document.getElementById('commandOverlay');
+const commandSearch=document.getElementById('commandSearch');
+function openCommands(){commandOverlay.classList.add('show');commandSearch.value='';filterCommands();setTimeout(()=>commandSearch.focus(),40)}
+function closeCommands(){commandOverlay.classList.remove('show')}
+function filterCommands(){const q=commandSearch.value.toLowerCase().trim();document.querySelectorAll('#commandList button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))}
+commandSearch.addEventListener('input',filterCommands);
+document.getElementById('commandList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;closeCommands();if(b.dataset.target){document.getElementById(b.dataset.target)?.scrollIntoView({behavior:'smooth'});}if(b.dataset.action==='chat')setChat(true);if(b.dataset.action==='theme')toggleMode();});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCommands()}if(e.key==='Escape')closeCommands()});
+// Keep the chat panel within the visible viewport when mobile browser chrome or keyboard changes size.
+if(window.visualViewport){const syncViewport=()=>{document.documentElement.style.setProperty('--visible-vh',window.visualViewport.height+'px')};window.visualViewport.addEventListener('resize',syncViewport);syncViewport()}
+
+// Make sidebar links close any compact state and scroll reliably.
+document.querySelectorAll('.sidebar .nav-links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.sidebar')?.classList.remove('compact-open')));
+
+
+// ===== Creator Suite tools =====
+(()=>{
+ const $=id=>document.getElementById(id);let platform='YouTube',preset='BRAT IMAGE',imageMode='upscale',imageFile=null,htmlFile=null;
+ document.querySelectorAll('.tool-tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tool-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tool-panel').forEach(x=>x.classList.remove('active'));$('tool-'+b.dataset.tool).classList.add('active')}));
+ document.querySelectorAll('[data-platform]').forEach(b=>b.addEventListener('click',()=>{platform=b.dataset.platform;document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x===b))}));
+ $('checkMedia').addEventListener('click',()=>{let raw=$('mediaUrl').value.trim(),out=$('mediaResult');try{let u=new URL(raw);if(!['http:','https:'].includes(u.protocol))throw 0;let host=u.hostname.toLowerCase();let found=host.includes('youtube.com')||host==='youtu.be'?'YouTube':host.includes('instagram.com')?'Instagram':host.includes('tiktok.com')?'TikTok':host.includes('x.com')||host.includes('twitter.com')?'X':'Other';let official={YouTube:'https://www.youtube.com/',Instagram:'https://www.instagram.com/',TikTok:'https://www.tiktok.com/',X:'https://x.com/',Other:u.origin};out.innerHTML='<b>Platform terdeteksi: '+found+'</b><br>Host: '+host+'<br><a target="_blank" rel="noopener" href="'+u.href+'">Buka URL yang diperiksa ↗</a><br><br><a target="_blank" rel="noopener" href="'+official[found]+'">Buka platform resmi ↗</a><br><small>Gunakan opsi simpan/unduh resmi dan pastikan kamu punya izin atas kontennya.</small>'}catch(e){out.textContent='URL tidak valid. Masukkan alamat lengkap yang diawali https://';}});
+ document.querySelectorAll('#generatorPresets button').forEach(b=>b.addEventListener('click',()=>{preset=b.dataset.preset;document.querySelectorAll('#generatorPresets button').forEach(x=>x.classList.toggle('active',x===b))}));
+ $('generateVisual').addEventListener('click',()=>{let text=$('genText').value.trim()||'YOUR TEXT',sub=$('genSub').value.trim(),c=document.createElement('canvas');c.width=900;c.height=900;let x=c.getContext('2d'),bg=$('genBg').value,fg=$('genFg').value;x.fillStyle=bg;x.fillRect(0,0,900,900);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';let font=preset.includes('CODE')?'38px monospace':preset.includes('CHAT')?'bold 46px Arial':'bold 78px Arial';x.font=font;let words=text.split(' '),lines=[],line='';for(let w of words){let test=(line+' '+w).trim();if(x.measureText(test).width>760&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);let size=Math.min(82,Math.floor(540/Math.max(1,lines.length)));x.font='bold '+size+'px Arial';lines.forEach((l,i)=>x.fillText(l,450,390+(i-(lines.length-1)/2)*(size+14)));if(sub){x.font='32px Arial';x.fillText(sub.slice(0,80),450,760)}if(preset.includes('CHAT')){x.fillStyle='#ffffff';x.fillRect(55,55,790,790);x.fillStyle='#222';x.font='bold 28px Arial';x.fillText('Messages',450,115);x.fillStyle='#e6e6e6';x.fillRect(100,210,550,120);x.fillStyle='#222';x.font='30px Arial';x.fillText(text.slice(0,35),375,270)}let out=$('genOutput');out.innerHTML='';let img=document.createElement('img');img.src=c.toDataURL('image/png');img.alt='Generated visual';img.className='tool-preview';out.append(img);let a=document.createElement('a');a.href=img.src;a.download='daa-'+preset.toLowerCase().replaceAll(' ','-')+'.png';a.textContent='Download PNG';a.className='btn-primary';a.style.display='inline-block';a.style.padding='12px 18px';out.append(a)});
+ document.querySelectorAll('[data-image-mode]').forEach(b=>b.addEventListener('click',()=>{imageMode=b.dataset.imageMode;document.querySelectorAll('[data-image-mode]').forEach(x=>x.classList.toggle('active',x===b))}));
+ $('imageInput').addEventListener('change',()=>{imageFile=$('imageInput').files[0];$('processImage').disabled=!imageFile;if(imageFile){$('imageOutput').textContent=imageFile.name+' · '+(imageFile.size/1024/1024).toFixed(2)+' MB'}});
+ $('processImage').addEventListener('click',()=>{if(!imageFile)return;if(imageFile.size>10*1024*1024){$('imageOutput').textContent='File melebihi batas 10MB.';return}let reader=new FileReader();reader.onload=()=>{let im=new Image();im.onload=()=>{let scale=imageMode==='upscale'?Number($('imageScale').value):1,canvas=document.createElement('canvas'),w=Math.min(5000,Math.round(im.width*scale)),h=Math.min(5000,Math.round(im.height*scale));canvas.width=w;canvas.height=h;let ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(im,0,0,w,h);if(imageMode==='background'){let d=ctx.getImageData(0,0,w,h),p=d.data, corners=[0,(w-1)*4,(h-1)*w*4,(h*w-1)*4],avg=[0,0,0];corners.forEach(i=>{avg[0]+=p[i];avg[1]+=p[i+1];avg[2]+=p[i+2]});avg=avg.map(v=>v/4);for(let i=0;i<p.length;i+=4){let dist=Math.hypot(p[i]-avg[0],p[i+1]-avg[1],p[i+2]-avg[2]);if(dist<38)p[i+3]=0}ctx.putImageData(d,0,0)}let mime=imageMode==='compress'?'image/jpeg':'image/png',url=canvas.toDataURL(mime,Number($('imageQuality').value)),out=$('imageOutput');out.innerHTML='<b>Berhasil diproses · '+w+' × '+h+' px</b>';let preview=document.createElement('img');preview.src=url;preview.className='tool-preview';out.append(preview);let a=document.createElement('a');a.href=url;a.download='daa-image-'+imageMode+(mime==='image/jpeg'?'.jpg':'.png');a.textContent='Download hasil';a.className='btn-primary';a.style.display='inline-block';a.style.padding='12px 18px';out.append(a)};im.onerror=()=>$('imageOutput').textContent='Gambar tidak dapat dibaca.';im.src=reader.result};reader.readAsDataURL(imageFile)});
+ $('htmlInput').addEventListener('change',()=>{htmlFile=$('htmlInput').files[0];$('prepareDeploy').disabled=!htmlFile;if(htmlFile)$('deployOutput').textContent=htmlFile.name+' · '+(htmlFile.size/1024/1024).toFixed(2)+' MB'});
+ $('prepareDeploy').addEventListener('click',()=>{if(!htmlFile)return;if(htmlFile.size>5*1024*1024){$('deployOutput').textContent='File melebihi batas 5MB.';return}let name=$('siteName').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')||'website-daa';if($('deployMode').value==='html'){let a=document.createElement('a');a.href=URL.createObjectURL(htmlFile);a.download=name+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);$('deployOutput').textContent='File siap diunduh sebagai '+name+'.html. Untuk online, unggah file ke layanan hosting statis.'}else{$('deployOutput').innerHTML='<b>Langkah publikasi:</b><ol><li>Buat repository baru di GitHub.</li><li>Unggah file HTML dan ubah namanya menjadi index.html.</li><li>Aktifkan GitHub Pages pada Settings → Pages.</li><li>Tunggu proses publish lalu buka alamat yang diberikan.</li></ol><a href="https://pages.github.com/" target="_blank" rel="noopener">Panduan resmi GitHub Pages ↗</a>'}});
+})();
+
+</script>
+</body>
+</html>
